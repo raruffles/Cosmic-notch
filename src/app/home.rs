@@ -375,6 +375,16 @@ impl Island {
                 "media-skip-forward-symbolic",
                 media.can_go_next.then_some(Command::Next),
             ))
+            .push(super::view::island_button(
+                crate::icons::named("audio-volume-low-symbolic"),
+                false,
+                Message::VolumeDown,
+            ))
+            .push(super::view::island_button(
+                crate::icons::named("audio-volume-high-symbolic"),
+                false,
+                Message::VolumeUp,
+            ))
             .spacing(spacing.space_xxs)
             .align_y(Alignment::Center);
         let text = widget::mouse_area(

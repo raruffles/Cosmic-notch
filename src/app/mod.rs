@@ -328,6 +328,8 @@ pub enum Message {
     SendUpdate(String, crate::modules::localsend::SendEvent),
     ToggleLyrics,
     LyricsLoaded(lyrics::Track, lyrics::Lyrics),
+    VolumeUp,
+    VolumeDown,
     PanelConfig(PanelKeys),
     Ipc(crate::ipc::Event),
     TodoInput(String),
@@ -686,6 +688,16 @@ impl cosmic::Application for Island {
             Message::ToggleLyrics => {
                 self.lyrics_view = !self.lyrics_view;
                 return self.load_lyrics();
+            }
+            Message::VolumeUp => {
+                let _ = std::process::Command::new("wpctl")
+                    .args(["set-volume", "@DEFAULT_AUDIO_SINK@", "5%+"])
+                    .spawn();
+            }
+            Message::VolumeDown => {
+                let _ = std::process::Command::new("wpctl")
+                    .args(["set-volume", "@DEFAULT_AUDIO_SINK@", "5%-"])
+                    .spawn();
             }
             Message::LyricsLoaded(track, found) => {
                 if let Some((current, slot)) = &mut self.lyrics

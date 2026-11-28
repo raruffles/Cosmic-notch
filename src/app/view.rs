@@ -146,13 +146,13 @@ impl Island {
         let mut row = widget::Row::new()
             .align_y(Alignment::Center)
             .spacing(spacing.space_xs)
-            .padding([0, spacing.space_xxs])
+            .padding([0, spacing.space_s])
             .height(Length::Fixed(height));
         if spread {
             // The time leads on the left, the rest keeps to the right.
             row = row
                 .width(Length::Fill)
-                .padding([0, spacing.space_s])
+                .padding([0, spacing.space_m])
                 .push(font::body(self.clock_text()).font(font::semibold()))
                 .push(widget::Space::new().width(Length::Fill));
         }
@@ -218,7 +218,7 @@ impl Island {
             return widget::image(handle.clone())
                 .width(Length::Fixed(size))
                 .height(Length::Fixed(size))
-                .content_fit(cosmic::iced::ContentFit::Cover)
+                .content_fit(cosmic::iced::ContentFit::Contain)
                 .border_radius(radius)
                 .opacity(opacity)
                 .into();
@@ -348,6 +348,8 @@ impl Island {
                 media.can_go_next.then_some(media::Command::Next),
             ))
             .push(container(self.progress(media)).width(Length::Fill).padding([0, spacing.space_xs]))
+            .push(island_button(icons::named("audio-volume-low-symbolic"), false, Message::VolumeDown))
+            .push(island_button(icons::named("audio-volume-high-symbolic"), false, Message::VolumeUp))
             .spacing(spacing.space_xxxs)
             .align_y(Alignment::Center);
         if self.config.lyrics {
